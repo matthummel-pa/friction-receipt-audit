@@ -6,7 +6,7 @@ Ten plain questions that give a small business a ranked list of website fixes.
 
 **[Try it live](https://friction-receipt-audit.netlify.app/)** · **[Help and support](https://matthummel-pa.github.io/friction-receipt-audit/)** · **[Release notes](https://github.com/matthummel-pa/friction-receipt-audit/releases)**
 
-![License: MIT](https://img.shields.io/badge/license-MIT-1d5fd6) ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-15803d) ![Free](https://img.shields.io/badge/price-free-0f2a52)
+![License: MIT](https://img.shields.io/badge/license-MIT-0a192f) ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-0a192f) ![Free](https://img.shields.io/badge/price-free-0a192f)
 
 **Who it is for:** Small business owners, and the freelancers and agencies who help them.
 

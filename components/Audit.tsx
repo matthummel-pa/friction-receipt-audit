@@ -35,12 +35,12 @@ export function Audit({ emailEnabled }: { emailEnabled: boolean }) {
 
   return (
     <>
-      <form onSubmit={submit} noValidate className="no-print mt-8 space-y-4">
+      <form onSubmit={submit} noValidate className="no-print mt-12">
         {QUESTIONS.map((q, i) => (
           <fieldset key={q.id} className="card">
             <legend className="sr-only">Question {i + 1}: {q.ask}</legend>
             <p className="eyebrow">{i + 1} of {QUESTIONS.length}: {q.area}</p>
-            <p className="mt-2 text-lg font-bold" aria-hidden="true">{q.ask}</p>
+            <p className="mt-2 font-display text-xl font-bold" aria-hidden="true">{q.ask}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {CHOICES.map(([value, label]) => (
                 <label key={value} className="choice">
@@ -54,15 +54,15 @@ export function Audit({ emailEnabled }: { emailEnabled: boolean }) {
         ))}
         <p role="alert" className="font-bold text-bad">{error}</p>
         <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" className="btn btn-cta">Show my receipt</button>
+          <button type="submit" className="btn">Show my receipt</button>
           <span className="text-muted">{done} of {QUESTIONS.length} answered</span>
         </div>
       </form>
 
       {receipt && (
         <section aria-labelledby="receipt-h" className="mt-10 print:mt-0">
-          <div className="card card-ring">
-            <h2 id="receipt-h" ref={heading} tabIndex={-1} className="text-center text-2xl font-black">Friction Receipt</h2>
+          <div className="card-key">
+            <h2 id="receipt-h" ref={heading} tabIndex={-1} className="text-center text-4xl font-extrabold tracking-tighter">Friction Receipt</h2>
             <p className="mt-1 text-center font-mono text-sm">{receipt.passed} of {receipt.total} checks passed</p>
             {receipt.lines.length ? (
               <ol className="mt-4 border-t-2 border-dashed border-field">
@@ -88,9 +88,9 @@ export function Audit({ emailEnabled }: { emailEnabled: boolean }) {
           </div>
           {emailEnabled && <EmailForm answers={answers as Answers} />}
           <aside className="card no-print mt-8">
-            <h2 className="text-lg font-bold">Want a hand with the fixes?</h2>
+            <h2 className="text-xl font-extrabold">Want a hand with the fixes?</h2>
             <p className="mt-1 text-muted">I build and repair sites for small businesses and agencies. The receipt is yours either way.</p>
-            <a className="mt-2 inline-block py-2 font-bold text-accent underline underline-offset-4" href="https://matthummel.com/" onClick={() => track('cta_click')}>See my work at matthummel.com</a>
+            <a className="mt-2 inline-block py-2 font-bold underline underline-offset-4" href="https://matthummel.com/" onClick={() => track('cta_click')}>See my work at matthummel.com</a>
           </aside>
         </section>
       )}
@@ -124,7 +124,7 @@ function EmailForm({ answers }: { answers: Answers }) {
 
   return (
     <form onSubmit={send} noValidate className="card no-print mt-6">
-      <h2 className="text-lg font-bold">Email me this receipt</h2>
+      <h2 className="text-xl font-extrabold">Email me this receipt</h2>
       <label htmlFor="email" className="mt-3 block font-bold">Email address</label>
       <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required className="field mt-1" />
       <label className="hp" aria-hidden="true">Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
